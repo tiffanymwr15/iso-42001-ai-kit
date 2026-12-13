@@ -1,0 +1,55 @@
+# Machine-readable inventory for TicketScribe.
+# Human-readable version: docs/01-ai-system-inventory.md
+# Fiction. No real personal data.
+
+fictional: true
+organization:
+  id: fabledesk
+  name: Fabledesk
+  description: Fictional B2B help-desk company. Same organization as the privacy request pipeline.
+  domain: fabledesk.example
+customer:
+  id: acme-health
+  name: Acme Health
+  description: Fictional 50-person telehealth company. Same organization as the CGEP patient-intake workload.
+  relationship: customer
+  why_it_matters: Acme staff open Fabledesk tickets that can quote patient intake details. That text is PHI.
+system:
+  id: AI-001
+  name: TicketScribe
+  lifecycle_stage: pre-launch readiness review
+  purpose: Summarize a Fabledesk support ticket and suggest likely causes and fix steps.
+  intended_users:
+    - Tier 1 support engineers at Fabledesk
+    - Tier 2 support engineers at Fabledesk
+  out_of_scope:
+    - Customer-facing replies
+    - Automatic changes to Fabledesk systems
+    - Automatic changes to the Acme Health intake API
+    - Evaluation of engineer performance
+    - Clinical suggestions, including diagnosis, triage, and treatment advice
+  owners:
+    business: Support Operations Manager
+    technical: Platform Engineering Lead
+    ai_governance: AI Governance Committee secretary
+  model:
+    supplier: Supplier LLM-A
+    hosting: Third-party API
+    note: Not Parchment Mail, Lantern Metrics, Quill Archive, or Cedar Ads.
+  data_in:
+    - Ticket subject and body
+    - Product and version
+    - Error logs a user attaches
+    - The engineer's prompt
+    - Quoted Acme Health intake details, when present in the ticket
+  data_out:
+    - Ticket summary
+    - Suggested causes
+    - Suggested fix steps
+  data_categories:
+    - Customer identifiers and contact details
+    - Customer support content
+    - Credentials occasionally pasted into a ticket
+    - PHI when an Acme Health ticket quotes intake details
+  human_oversight: A support engineer reviews the suggestion and decides whether to use it.
+  monitoring: Monthly batch review of the prompt and output log is planned. It is not built in this slice.
