@@ -20,14 +20,17 @@ This kit does not change the intake API, and it does not implement the privacy r
 
 ## Status
 
-K0 is written: the AI system inventory and the EU AI Act classification note.
+K0 and K1 are written: inventory, EU AI Act note, AI policy excerpt, AIMS scope, and impact assessment.
 
-Still to come: the readiness decision, AI policy excerpt, AIMS scope, impact assessment, risk register, Statement of Applicability, NIST AI RMF crosswalk, monitoring procedure, evidence register, internal audit, and management review.
+Still to come: the readiness decision, risk register, Statement of Applicability, NIST AI RMF crosswalk, monitoring procedure, evidence register, internal audit, and management review.
 
 ## What is here
 
 - [AI system inventory](docs/01-ai-system-inventory.md), and the same record in [data/inventory.yaml](data/inventory.yaml)
 - [EU AI Act classification note](docs/02-eu-ai-act-classification.md)
+- [AI policy excerpt](docs/03-ai-policy-excerpt.md)
+- [AIMS scope](docs/04-aims-scope.md)
+- [AI system impact assessment](docs/05-ai-system-impact-assessment.md)
 - [Annex A control catalog](data/annex_a_controls.yaml): all 38 control IDs and short titles
 
 The control titles were checked against a licensed copy of ISO/IEC 42001:2023. The standard's control text is not in this repo. Later documents will paraphrase what each control is asking for.
