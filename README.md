@@ -16,6 +16,20 @@ Each risk is traced from the impact that raised it to the actions, controls, and
 
 The dashboard shows the kit's data. It does not connect to a live system. After a change in `data/`, rebuild the page and the picture with `.venv\Scripts\python tools/build_dashboard.py`.
 
+## The monthly report
+
+After launch, the kit checks what engineers sent to TicketScribe and what came back. It uses [trust-agent](https://github.com/tiffanymwr15/trust-agent), a batch review tool I built, plus a person who reads a sample and decides what each finding means.
+
+**See the [February 2027 sample report](monitoring/monthly-report-2027-02.md).** The log is synthetic. trust-agent found 7 of its 12 planted problems, the manual read found 3, and both missed 2.
+
+To turn any trust-agent report into one you can open and share:
+
+```text
+.venv\Scripts\python tools/build_monthly_report.py --report path/to/monthly.json --title "March 2027" --out march-2027
+```
+
+It writes a Markdown file and a web page. The [monitoring procedure](docs/13-monitoring-procedure.md) covers the full steps, the limits, and what this check cannot see.
+
 ## Where this sits
 
 Three projects, one cast:
@@ -30,11 +44,11 @@ This kit does not change the intake API, and it does not implement the privacy r
 
 ## Status
 
-K0, K1, and K2 are written: inventory, EU AI Act note, AI policy excerpt, AIMS scope, impact assessment, risk register, treatment plan, Statement of Applicability, and NIST AI RMF crosswalk.
+K0 to K3 are written: inventory, EU AI Act note, AI policy excerpt, AIMS scope, impact assessment, risk register, treatment plan, Statement of Applicability, NIST AI RMF crosswalk, and a monitoring procedure rehearsed on a synthetic month.
 
 TicketScribe is **not approved for launch**. Six of its eight risks are high, and ten actions have to close first.
 
-Still to come: the readiness decision, monitoring procedure, evidence register, internal audit, and management review.
+Still to come: the readiness decision, evidence register, internal audit, and management review.
 
 ## What is here
 
@@ -47,6 +61,7 @@ Still to come: the readiness decision, monitoring procedure, evidence register, 
 - [Risk treatment plan](docs/07-risk-treatment-plan.md): 13 actions with owners and dates
 - [Statement of Applicability](docs/08-statement-of-applicability.md): all 38 Annex A controls, 36 included and 2 excluded
 - [Gap list and NIST AI RMF crosswalk](docs/09-nist-ai-rmf-crosswalk.md)
+- [Monitoring procedure](docs/13-monitoring-procedure.md), with the [findings log](monitoring/findings-review-log.csv) and the [synthetic log](data/synthetic/ticketscribe_log_2027-02.json)
 - [Annex A control catalog](data/annex_a_controls.yaml): all 38 control IDs and short titles
 
 The control titles were checked against a licensed copy of ISO/IEC 42001:2023. The standard's control text is not in this repo. Later documents will paraphrase what each control is asking for.
@@ -59,4 +74,4 @@ py -3.13 -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
-The tests check that the inventory names Fabledesk, Acme Health, and TicketScribe, and that the Annex A catalog has each of the 38 control IDs once. They also check that every control in the Statement of Applicability has a decision and a reason, that every risk and gap has an action and a NIST mapping, and that the documents, the dashboard, and its picture match the CSV files in `data/`.
+The tests check that the inventory names Fabledesk, Acme Health, and TicketScribe, and that the Annex A catalog has each of the 38 control IDs once. They also check that every control in the Statement of Applicability has a decision and a reason, that every risk and gap has an action and a NIST mapping, and that the documents, the dashboard, and its picture match the CSV files in `data/`. For monitoring, they check that every critical and high finding has a decision and an owner, and that the sample report matches its sources.

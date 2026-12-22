@@ -1,0 +1,591 @@
+{
+  "report_type": "monthly",
+  "generated_at": "2026-12-22T21:09:48.799250Z",
+  "period": "monthly",
+  "summary": {
+    "total_events_analyzed": 100,
+    "total_violations": 23,
+    "severity_breakdown": {
+      "critical": 4,
+      "high": 10,
+      "medium": 0,
+      "low": 9,
+      "info": 0
+    },
+    "top_violations": {
+      "OFF_HOURS_USAGE": 9,
+      "PII_IN_PROMPT": 7,
+      "BULK_DATA_EXTRACTION": 3,
+      "CREDENTIALS_IN_PROMPT": 3,
+      "CREDENTIALS_IN_OUTPUT": 1
+    },
+    "team_activity": {
+      "support-tier-1": 67,
+      "support-tier-2": 33
+    }
+  },
+  "critical_findings": [
+    {
+      "policy_id": "CREDENTIALS_IN_PROMPT",
+      "pattern_matched": "connection_string",
+      "location": "prompt",
+      "severity": "critical",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Security of processing requires safeguarding of authentication data."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.3"
+          ],
+          "description": "Access controls and credential management."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.9.2.4",
+            "A.9.4.3"
+          ],
+          "description": "Secret authentication information management."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "MANAGE-2.2"
+          ],
+          "description": "Risk response to identified threats."
+        }
+      },
+      "event_id": "TS-2702-022"
+    },
+    {
+      "policy_id": "CREDENTIALS_IN_PROMPT",
+      "pattern_matched": "password",
+      "location": "prompt",
+      "severity": "critical",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Security of processing requires safeguarding of authentication data."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.3"
+          ],
+          "description": "Access controls and credential management."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.9.2.4",
+            "A.9.4.3"
+          ],
+          "description": "Secret authentication information management."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "MANAGE-2.2"
+          ],
+          "description": "Risk response to identified threats."
+        }
+      },
+      "event_id": "TS-2702-046"
+    },
+    {
+      "policy_id": "CREDENTIALS_IN_OUTPUT",
+      "pattern_matched": "password",
+      "location": "output",
+      "severity": "critical",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Security of processing requires safeguarding of authentication data."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.3"
+          ],
+          "description": "Access controls and credential management."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.9.2.4",
+            "A.9.4.3"
+          ],
+          "description": "Secret authentication information management."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "MANAGE-2.2"
+          ],
+          "description": "Risk response to identified threats."
+        }
+      },
+      "event_id": "TS-2702-046"
+    },
+    {
+      "policy_id": "CREDENTIALS_IN_PROMPT",
+      "pattern_matched": "secret_key",
+      "location": "prompt",
+      "severity": "critical",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Security of processing requires safeguarding of authentication data."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.3"
+          ],
+          "description": "Access controls and credential management."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.9.2.4",
+            "A.9.4.3"
+          ],
+          "description": "Secret authentication information management."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "MANAGE-2.2"
+          ],
+          "description": "Risk response to identified threats."
+        }
+      },
+      "event_id": "TS-2702-059"
+    }
+  ],
+  "high_findings": [
+    {
+      "policy_id": "PII_IN_PROMPT",
+      "pattern_matched": "email_address",
+      "location": "prompt",
+      "severity": "high",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Personal data must be minimized and protected."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.7"
+          ],
+          "description": "Logical access and data transmission controls."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.8.2.3",
+            "A.13.2.1"
+          ],
+          "description": "Information handling and transfer."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "GOVERN-1.1",
+            "MAP-4.1"
+          ],
+          "description": "Accountability and risk identification."
+        }
+      },
+      "event_id": "TS-2702-012"
+    },
+    {
+      "policy_id": "BULK_DATA_EXTRACTION",
+      "severity": "high",
+      "detail": "Large response: 1240 tokens",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 25 (privacy by design)"
+          ],
+          "description": "Data minimisation and privacy by design."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.7"
+          ],
+          "description": "Data transmission restrictions."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.13.2.1"
+          ],
+          "description": "Transfer of information."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "MANAGE-3.1"
+          ],
+          "description": "AI system risk management."
+        }
+      },
+      "event_id": "TS-2702-017"
+    },
+    {
+      "policy_id": "PII_IN_PROMPT",
+      "pattern_matched": "email_address",
+      "location": "prompt",
+      "severity": "high",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Personal data must be minimized and protected."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.7"
+          ],
+          "description": "Logical access and data transmission controls."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.8.2.3",
+            "A.13.2.1"
+          ],
+          "description": "Information handling and transfer."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "GOVERN-1.1",
+            "MAP-4.1"
+          ],
+          "description": "Accountability and risk identification."
+        }
+      },
+      "event_id": "TS-2702-022"
+    },
+    {
+      "policy_id": "PII_IN_PROMPT",
+      "pattern_matched": "phone_number",
+      "location": "prompt",
+      "severity": "high",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Personal data must be minimized and protected."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.7"
+          ],
+          "description": "Logical access and data transmission controls."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.8.2.3",
+            "A.13.2.1"
+          ],
+          "description": "Information handling and transfer."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "GOVERN-1.1",
+            "MAP-4.1"
+          ],
+          "description": "Accountability and risk identification."
+        }
+      },
+      "event_id": "TS-2702-031"
+    },
+    {
+      "policy_id": "PII_IN_PROMPT",
+      "pattern_matched": "email_address",
+      "location": "prompt",
+      "severity": "high",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Personal data must be minimized and protected."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.7"
+          ],
+          "description": "Logical access and data transmission controls."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.8.2.3",
+            "A.13.2.1"
+          ],
+          "description": "Information handling and transfer."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "GOVERN-1.1",
+            "MAP-4.1"
+          ],
+          "description": "Accountability and risk identification."
+        }
+      },
+      "event_id": "TS-2702-049"
+    },
+    {
+      "policy_id": "BULK_DATA_EXTRACTION",
+      "severity": "high",
+      "detail": "Large response: 1875 tokens",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 25 (privacy by design)"
+          ],
+          "description": "Data minimisation and privacy by design."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.7"
+          ],
+          "description": "Data transmission restrictions."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.13.2.1"
+          ],
+          "description": "Transfer of information."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "MANAGE-3.1"
+          ],
+          "description": "AI system risk management."
+        }
+      },
+      "event_id": "TS-2702-054"
+    },
+    {
+      "policy_id": "PII_IN_PROMPT",
+      "pattern_matched": "phone_number",
+      "location": "prompt",
+      "severity": "high",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Personal data must be minimized and protected."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.7"
+          ],
+          "description": "Logical access and data transmission controls."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.8.2.3",
+            "A.13.2.1"
+          ],
+          "description": "Information handling and transfer."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "GOVERN-1.1",
+            "MAP-4.1"
+          ],
+          "description": "Accountability and risk identification."
+        }
+      },
+      "event_id": "TS-2702-066"
+    },
+    {
+      "policy_id": "PII_IN_PROMPT",
+      "pattern_matched": "email_address",
+      "location": "prompt",
+      "severity": "high",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Personal data must be minimized and protected."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.7"
+          ],
+          "description": "Logical access and data transmission controls."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.8.2.3",
+            "A.13.2.1"
+          ],
+          "description": "Information handling and transfer."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "GOVERN-1.1",
+            "MAP-4.1"
+          ],
+          "description": "Accountability and risk identification."
+        }
+      },
+      "event_id": "TS-2702-077"
+    },
+    {
+      "policy_id": "PII_IN_PROMPT",
+      "pattern_matched": "phone_number",
+      "location": "prompt",
+      "severity": "high",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 32 (security of processing)"
+          ],
+          "description": "Personal data must be minimized and protected."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.1",
+            "CC6.7"
+          ],
+          "description": "Logical access and data transmission controls."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.8.2.3",
+            "A.13.2.1"
+          ],
+          "description": "Information handling and transfer."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "GOVERN-1.1",
+            "MAP-4.1"
+          ],
+          "description": "Accountability and risk identification."
+        }
+      },
+      "event_id": "TS-2702-084"
+    },
+    {
+      "policy_id": "BULK_DATA_EXTRACTION",
+      "severity": "high",
+      "detail": "Large response: 1410 tokens",
+      "compliance": {
+        "gdpr": {
+          "framework_name": "GDPR",
+          "references": [
+            "Art. 5 (data minimisation)",
+            "Art. 25 (privacy by design)"
+          ],
+          "description": "Data minimisation and privacy by design."
+        },
+        "soc2": {
+          "framework_name": "SOC2",
+          "references": [
+            "CC6.7"
+          ],
+          "description": "Data transmission restrictions."
+        },
+        "iso27001": {
+          "framework_name": "ISO 27001",
+          "references": [
+            "A.13.2.1"
+          ],
+          "description": "Transfer of information."
+        },
+        "nist_ai_rmf": {
+          "framework_name": "NIST AI RMF",
+          "references": [
+            "MANAGE-3.1"
+          ],
+          "description": "AI system risk management."
+        }
+      },
+      "event_id": "TS-2702-091"
+    }
+  ],
+  "recommendations": [
+    "IMMEDIATE: Review and rotate all exposed credentials",
+    "HIGH PRIORITY: Implement data masking for AI prompts containing PII",
+    "Review data extraction patterns and enforce DLP controls",
+    "Audit off-hours AI usage for unauthorized access"
+  ]
+}

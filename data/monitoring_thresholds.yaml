@@ -1,0 +1,8 @@
+# Limits for the monthly review. These are Fabledesk's own choices, not ISO requirements.
+# Explained in docs/13-monitoring-procedure.md.
+
+confirmed_credentials_max: 0
+confirmed_phi_max: 0
+confirmed_personal_data_percent_max: 2
+off_hours_percent_max: 10
+checklist_done_percent_min: 95

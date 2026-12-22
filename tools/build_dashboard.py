@@ -83,7 +83,7 @@ def _chip(x, y, label, kind):
 def _summary(risks, actions, soa):
     """The four headline tiles: label, value, and whether it is an alert."""
     blocking = [row for row in actions if row["launch_condition"] == "Yes"]
-    still_open = [row for row in blocking if row["status"] == "Open"]
+    still_open = [row for row in blocking if row["status"] != "Closed"]
     high = [row for row in risks if int(row["current_score"]) >= 10]
     applicable = [row for row in soa if row["applicable"] == "Yes"]
     gaps = [row for row in applicable if row["gap_id"]]

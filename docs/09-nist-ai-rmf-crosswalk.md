@@ -3,7 +3,7 @@
 **Document:** GAP-001  
 **Organization:** Fabledesk (fictional)  
 **System:** [AI-001 TicketScribe](01-ai-system-inventory.md)  
-**Date:** 21 December 2026  
+**Date:** 21 December 2026, updated 22 December 2026  
 **Owner:** AI Governance Committee secretary  
 
 This lists every gap in the [Statement of Applicability](08-statement-of-applicability.md) and maps each gap and each [risk](06-risk-register.md) to the NIST AI Risk Management Framework 1.0. The data is in [`data/crosswalk.csv`](../data/crosswalk.csv).
@@ -20,8 +20,8 @@ The 27 controls with a gap group into 11 pieces of work. Each control appears on
 | G-02 | **No written terms with Supplier LLM-A.** Fabledesk depends on a supplier whose retention and training terms are not agreed. | A.10.2, A.10.3 | T-03 | GOVERN 6.1, MANAGE 3.1 |
 | G-03 | **Customers have not been told, and Acme Health has not agreed.** Customer contracts and PHI obligations come before the send. | A.8.5, A.10.4 | T-04, T-05 | GOVERN 1.1, MAP 5.2 |
 | G-04 | **TicketScribe has not been tested.** A launch decision needs test results to stand on. | A.6.2.4, A.6.2.5, A.7.4 | T-08 | MEASURE 2.3, MEASURE 2.5, MANAGE 1.1 |
-| G-05 | **No monitoring procedure.** The monthly review is planned, with no thresholds or named reviewer yet. | A.6.2.6, A.9.3 | T-10 | GOVERN 1.5, MEASURE 2.4, MANAGE 4.1 |
-| G-06 | **No log design.** The log is needed for accountability, and it is a privacy risk in itself. | A.6.2.8, A.7.5 | T-09 | MEASURE 2.8, MEASURE 2.10 |
+| G-05 | **The monitoring procedure is not approved.** It is drafted and rehearsed, with limits and a named reviewer. The committee has not approved it. | A.6.2.6, A.9.3 | T-10 | GOVERN 1.5, MEASURE 2.4, MANAGE 4.1 |
+| G-06 | **The log is designed but not built.** The log is needed for accountability, and it is a privacy risk in itself. | A.6.2.8, A.7.5 | T-09 | MEASURE 2.8, MEASURE 2.10 |
 | G-07 | **Engineers have no guidance or training.** Human review is the main safeguard, so the reviewers have to be prepared. | A.4.6, A.8.2, A.9.2 | T-07 | GOVERN 2.2, GOVERN 3.2, MAP 3.4 |
 | G-08 | **No incident steps and no route for customers to report harm.** A sent credential or PHI needs a rehearsed response. | A.8.3, A.8.4 | T-11 | GOVERN 4.3, MEASURE 3.3, MANAGE 4.3 |
 | G-09 | **Roles are named, but not set out in one place.** Owners exist in the inventory. There is no responsibility chart, and the concern log is not open. | A.3.2, A.3.3 | T-13 | GOVERN 2.1, MEASURE 3.3 |

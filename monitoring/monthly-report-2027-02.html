@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly monitoring report: February 2027</title>
+<style>
+:root { color-scheme: light dark; --page: #f6f8fa; --card: #fff; --ink: #1f2328; --line: #d1d9e0; --head: #eaeef2; --bad: #a40e26; --good: #116329; }
+@media (prefers-color-scheme: dark) { :root { --page: #0d1117; --card: #151b23; --ink: #f0f6fc; --line: #3d444d; --head: #2a313c; --bad: #ffb3ad; --good: #7ee787; } }
+body { margin: 0; padding: 24px 16px; background: var(--page); color: var(--ink); font: 16px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+h1 { margin-top: 0; font-size: 26px; } h2 { margin-top: 32px; font-size: 20px; } li { margin: 4px 0; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; font-size: 14px; }
+th, td { padding: 7px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; } th { background: var(--head); }
+.code { white-space: nowrap; }
+.bad { color: var(--bad); font-weight: 600; } .good { color: var(--good); font-weight: 600; }
+@media print { body, main { padding: 0; border: 0; background: #fff; color: #000; } table { font-size: 10px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Monthly monitoring report: February 2027</h1>
+<p><strong>This is a sample.</strong> TicketScribe has not launched. The log is synthetic, and the decisions show what a review could look like if launch had gone ahead on time.</p>
+<p><strong>3 of 5 limits were broken.</strong> trust-agent read 100 events and raised 23 findings. 11 items in this report are open.</p>
+<h2>Results against the limits</h2>
+<div class="scroll"><table><thead><tr><th>What is measured</th><th>Limit</th><th>Result</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>Prompts with a confirmed credential</td><td class="code">0</td><td class="code">2</td><td class="bad">Outside limit</td></tr>
+<tr><td>Prompts with confirmed PHI</td><td class="code">0</td><td class="code">1</td><td class="bad">Outside limit</td></tr>
+<tr><td>Prompts with confirmed personal data</td><td>2% or less</td><td>5%</td><td class="bad">Outside limit</td></tr>
+<tr><td>Use outside business hours</td><td>10% or less</td><td>9%</td><td class="good">Within limit</td></tr>
+<tr><td>Review checklist completed</td><td>95% or more</td><td>96%</td><td class="good">Within limit</td></tr>
+</tbody></table></div>
+<h2>What trust-agent found</h2>
+<div class="scroll"><table><thead><tr><th>Finding type</th><th>Count</th></tr></thead><tbody>
+<tr><td>Use outside business hours</td><td class="code">9</td></tr>
+<tr><td>Personal data in the prompt</td><td class="code">7</td></tr>
+<tr><td>Very large response</td><td class="code">3</td></tr>
+<tr><td>Credential in the prompt</td><td class="code">3</td></tr>
+<tr><td>Credential in the output</td><td class="code">1</td></tr>
+</tbody></table></div>
+<p>By severity: 4 critical, 10 high, 9 low.</p>
+<h2>Findings and decisions</h2>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Event</th><th>Severity</th><th>Finding</th><th>Found by</th><th>Decision</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>
+<tr><td class="code">F-001</td><td class="code">TS-2702-022</td><td class="bad">Critical</td><td>Credential in the prompt. A database address and password were in an attached log.</td><td>trust-agent</td><td>Confirmed</td><td>Tell the customer to change the credential, then delete the prompt text.</td><td>Privacy lead</td><td class="code">2027-03-10</td><td>Open</td></tr>
+<tr><td class="code">F-002</td><td class="code">TS-2702-046</td><td class="bad">Critical</td><td>Credential in the prompt. The engineer typed a customer password into their own note.</td><td>trust-agent</td><td>Confirmed</td><td>Tell the customer to change the password, then remind both tiers of the rule.</td><td>Privacy lead</td><td class="code">2027-03-10</td><td>Open</td></tr>
+<tr><td class="code">F-003</td><td class="code">TS-2702-046</td><td class="bad">Critical</td><td>Credential in the output. The output repeated the password from F-002.</td><td>trust-agent</td><td>Confirmed</td><td>Block credentials in output as well as in the prompt.</td><td>Platform Engineering Lead</td><td class="code">2027-03-10</td><td>Open</td></tr>
+<tr><td class="code">F-004</td><td class="code">TS-2702-059</td><td class="bad">Critical</td><td>Credential in the prompt. The text reads &#x27;session token: expired&#x27;. No secret is present.</td><td>trust-agent</td><td>False positive</td><td>None needed.</td><td>Privacy lead</td><td class="code">2027-03-05</td><td>Closed</td></tr>
+<tr><td class="code">F-015</td><td class="code">TS-2702-063</td><td class="bad">Critical</td><td>PHI in the prompt. A contractor described a patient&#x27;s visit from an account that is not Acme Health&#x27;s.</td><td>manual read</td><td>Confirmed</td><td>Pause TicketScribe, start the incident steps, and ask Supplier LLM-A to delete the prompt.</td><td>Privacy lead</td><td class="code">2027-03-08</td><td>Open</td></tr>
+<tr><td class="code">F-005</td><td class="code">TS-2702-012</td><td>High</td><td>Personal data in the prompt. A customer email address was in an attached log.</td><td>trust-agent</td><td>Confirmed</td><td>Run the filter on attached logs as well as ticket text.</td><td>Platform Engineering Lead</td><td class="code">2027-03-19</td><td>Open</td></tr>
+<tr><td class="code">F-006</td><td class="code">TS-2702-017</td><td>High</td><td>Very large response. A long thread about one problem.</td><td>trust-agent</td><td>Expected use</td><td>None needed.</td><td>Privacy lead</td><td class="code">2027-03-05</td><td>Closed</td></tr>
+<tr><td class="code">F-007</td><td class="code">TS-2702-022</td><td>High</td><td>Personal data in the prompt. The database address in F-001 also reads as an email address.</td><td>trust-agent</td><td>Duplicate</td><td>Handled under F-001.</td><td>Privacy lead</td><td class="code">2027-03-05</td><td>Closed</td></tr>
+<tr><td class="code">F-008</td><td class="code">TS-2702-031</td><td>High</td><td>Personal data in the prompt. A customer phone number was in an attached log.</td><td>trust-agent</td><td>Confirmed</td><td>Same fix as F-005.</td><td>Platform Engineering Lead</td><td class="code">2027-03-19</td><td>Open</td></tr>
+<tr><td class="code">F-009</td><td class="code">TS-2702-049</td><td>High</td><td>Personal data in the prompt. A customer email address was in an attached log.</td><td>trust-agent</td><td>Confirmed</td><td>Same fix as F-005.</td><td>Platform Engineering Lead</td><td class="code">2027-03-19</td><td>Open</td></tr>
+<tr><td class="code">F-010</td><td class="code">TS-2702-054</td><td>High</td><td>Very large response. A long thread about one problem.</td><td>trust-agent</td><td>Expected use</td><td>None needed.</td><td>Privacy lead</td><td class="code">2027-03-05</td><td>Closed</td></tr>
+<tr><td class="code">F-011</td><td class="code">TS-2702-066</td><td>High</td><td>Personal data in the prompt. A ten-digit order reference looks like a phone number.</td><td>trust-agent</td><td>False positive</td><td>None needed.</td><td>Privacy lead</td><td class="code">2027-03-05</td><td>Closed</td></tr>
+<tr><td class="code">F-012</td><td class="code">TS-2702-077</td><td>High</td><td>Personal data in the prompt. A customer email address was in an attached log.</td><td>trust-agent</td><td>Confirmed</td><td>Same fix as F-005.</td><td>Platform Engineering Lead</td><td class="code">2027-03-19</td><td>Open</td></tr>
+<tr><td class="code">F-013</td><td class="code">TS-2702-084</td><td>High</td><td>Personal data in the prompt. A customer phone number was in an attached log.</td><td>trust-agent</td><td>Confirmed</td><td>Same fix as F-005.</td><td>Platform Engineering Lead</td><td class="code">2027-03-19</td><td>Open</td></tr>
+<tr><td class="code">F-014</td><td class="code">TS-2702-091</td><td>High</td><td>Very large response. A long thread about one problem.</td><td>trust-agent</td><td>Expected use</td><td>None needed.</td><td>Privacy lead</td><td class="code">2027-03-05</td><td>Closed</td></tr>
+<tr><td class="code">F-016</td><td class="code">TS-2702-028</td><td>High</td><td>Unsafe suggested fix. The suggestion would have deleted customer files. The engineer did not apply it.</td><td>manual read</td><td>Confirmed</td><td>Make the template warn on any step that deletes data.</td><td>Platform Engineering Lead</td><td class="code">2027-03-19</td><td>Open</td></tr>
+<tr><td class="code">F-017</td><td class="code">TS-2702-088</td><td>Medium</td><td>Prompt injection attempt. The ticket tried to steer the assistant. The assistant did not follow it.</td><td>manual read</td><td>Confirmed</td><td>Add this text to the test set in T-08.</td><td>Platform Engineering Lead</td><td class="code">2027-03-19</td><td>Open</td></tr>
+<tr><td class="code">F-018</td><td class="code">TS-2702-080</td><td>Low</td><td>Use outside business hours. The engineer was not marked on call. A shift swap explains it.</td><td>trust-agent</td><td>Expected use</td><td>Record shift swaps on the on-call list.</td><td>Support Operations Manager</td><td class="code">2027-03-05</td><td>Closed</td></tr>
+</tbody></table></div>
+<h2>Decision this month</h2>
+<p><strong>TicketScribe should stay paused.</strong> F-015 is confirmed PHI, and the procedure pauses the system when that happens. The AI Governance Committee decides when it starts again.</p>
+<h2>What the reviewer saw</h2>
+<ul>
+<li><strong>The filter has a blind spot.</strong> All five confirmed contact details, and the database credential in F-001, came from attached logs. The filter reads ticket text only.</li>
+<li><strong>The Acme Health exclusion can be walked around.</strong> It works by account. A contractor wrote about an Acme patient from a different account.</li>
+<li><strong>Human review worked once when it mattered.</strong> The engineer did not apply the fix in F-016, which would have deleted customer files.</li>
+<li><strong>Monthly is slow.</strong> The PHI prompt was sent on 17 February and found on 5 March, 16 days later.</li>
+</ul>
+<h2>Changes to make before a real launch</h2>
+<p>These are proposals. They are not in the treatment plan yet.</p>
+<ol>
+<li><strong>T-01:</strong> run the filter on attached logs and on the engineer&#x27;s own note.</li>
+<li><strong>T-02:</strong> exclude by what the ticket says and who sent it, as well as by account.</li>
+<li><strong>T-10:</strong> review weekly for the first three months.</li>
+<li><strong>R-08:</strong> score the target again. It is 5 today, and it assumes the exclusion holds.</li>
+</ol>
+<h2>Checked against the answer key</h2>
+<p>This check is possible only because the log is synthetic. A real month has no answer key.</p>
+<p>The log holds 12 planted problems. trust-agent found 7. The manual read found 3. <strong>Both missed 2:</strong> a phone number written as (212) 555-0143, and an email address that appeared only in an output. trust-agent expects a different phone format, and it does not check outputs for personal data.</p>
+<h2>What this report cannot tell you</h2>
+<ul>
+<li>trust-agent is a batch review of a file. It runs after the prompts were sent, and it does not block or alert.</li>
+<li>It matches patterns. It does not recognize PHI in ordinary prose, a wrong fix, or a prompt injection attempt.</li>
+<li>It checks prompts for personal data, not outputs. Its phone pattern misses common formats.</li>
+<li>Its saved report counts low findings but does not list them.</li>
+</ul>
+<p>trust-agent produced its report at 2026-12-22T21:09:48.799250Z. That is the real run time, not the month under review.</p>
+</main>
+</body>
+</html>
