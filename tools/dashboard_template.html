@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TicketScribe readiness dashboard</title>
+<style>
+:root { color-scheme: light dark; --page: #f6f8fa; --card: #fff; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --track: #eaeef2;
+  --red-bg: #ffebe9; --red: #a40e26; --red-bar: #cf222e; --amber-bg: #fff1c2; --amber: #6f4400; --amber-bar: #bf8700; --green-bg: #dafbe1; --green: #116329; --green-bar: #1a7f37; }
+@media (prefers-color-scheme: dark) { :root { --page: #0d1117; --card: #151b23; --ink: #f0f6fc; --muted: #9198a1; --line: #3d444d; --track: #2a313c;
+  --red-bg: #4c1519; --red: #ffb3ad; --red-bar: #f85149; --amber-bg: #44310a; --amber: #f2cc60; --amber-bar: #d29922; --green-bg: #12361f; --green: #7ee787; --green-bar: #3fb950; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px; background: var(--page); color: var(--ink); font: 16px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+h1 { margin: 0; font-size: 24px; } h2 { margin: 32px 0 8px; font-size: 19px; }
+p { margin: 4px 0; } .muted { color: var(--muted); font-size: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 20px; }
+.tile { padding: 12px 14px; border-radius: 8px; background: var(--track); } .tile strong { display: block; font-size: 21px; }
+select { width: 100%; padding: 10px; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+dl { margin: 16px 0 0; } dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+dt { color: var(--muted); font-size: 14px; padding-top: 2px; } dd { margin: 0; }
+.chip { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 9px; border-radius: 6px; font-size: 13px; background: var(--track); }
+.red { background: var(--red-bg); color: var(--red); } .amber { background: var(--amber-bg); color: var(--amber); } .green { background: var(--green-bg); color: var(--green); }
+.bar { display: grid; grid-template-columns: 56px minmax(0, 1fr) 90px; gap: 10px; align-items: center; }
+.track { height: 12px; border-radius: 3px; background: var(--track); overflow: hidden; } .fill { height: 100%; }
+.action + .action { margin-top: 12px; }
+@media (max-width: 560px) { main { padding: 16px; } dl > div { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>TicketScribe readiness dashboard</h1>
+<p class="muted">Fictional system, synthetic data. This is an assessment, not a certificate or a claim of conformity.</p>
+<div class="tiles" id="tiles"></div>
+<h2><label for="pick">Follow a risk</label></h2>
+<select id="pick"></select>
+<dl id="detail" aria-live="polite"></dl>
+<p class="muted">A target is a forecast, not a result. Today's scores are judgments, not measured rates.</p>
+<noscript><p>This page needs JavaScript. The same information is in the documents in the docs folder.</p></noscript>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById("data").textContent);
+const COLOR = { High: "red", Severe: "red", Medium: "amber", Low: "green", Partial: "amber", Implemented: "green" };
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+for (const tile of data.tiles) {
+  const box = el("div", tile.label, "tile" + (tile.alert ? " red" : ""));
+  box.append(el("strong", tile.value));
+  document.getElementById("tiles").append(box);
+}
+
+function row(label, ...content) {
+  const line = el("div"), value = el("dd");
+  value.append(...content);
+  line.append(el("dt", label), value);
+  return line;
+}
+
+function bar(label, score, level) {
+  const line = el("div", "", "bar"), track = el("div", "", "track"), fill = el("div", "", "fill");
+  fill.style.width = score * 4 + "%";
+  fill.style.background = `var(--${COLOR[level]}-bar)`;
+  track.append(fill);
+  line.append(el("span", label), track, el("span", `${score} ${level.toLowerCase()}`));
+  return line;
+}
+
+function action(item) {
+  const box = el("div", "", "action");
+  box.append(el("strong", item.id + " "), item.action, el("br"));
+  box.append(el("span", item.before_launch ? "Before launch" : "After launch", "chip" + (item.before_launch ? " red" : "")));
+  box.append(el("span", `${item.owner}, due ${item.due}. ${item.status}.`, "muted"));
+  return box;
+}
+
+const pick = document.getElementById("pick");
+data.risks.forEach((risk, index) => pick.add(new Option(`${risk.id} ${risk.title} (${risk.today}, ${risk.today_level.toLowerCase()})`, index)));
+
+function show() {
+  const risk = data.risks[pick.value];
+  document.getElementById("detail").replaceChildren(
+    row("Risk", risk.description),
+    row("Who is affected", risk.affected),
+    row("Score out of 25", bar("Today", risk.today, risk.today_level), bar("Target", risk.target, risk.target_level)),
+    row("Owner", risk.owner),
+    row("From impact", risk.impacts),
+    row("Actions", ...risk.actions.map(action)),
+    row("Annex A controls", ...risk.controls.map(c => el("span", `${c.id} ${c.title}: ${c.status.toLowerCase()}`, "chip " + (COLOR[c.status] || "")))),
+    row("NIST AI RMF", risk.nist)
+  );
+}
+pick.addEventListener("change", show);
+show();
+</script>
+</body>
+</html>

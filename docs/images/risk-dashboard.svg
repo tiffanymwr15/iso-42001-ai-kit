@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="677" viewBox="0 0 860 677" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>TicketScribe readiness dashboard, following R-08</title>
+<rect x="0.5" y="0.5" width="859" height="676" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="32" y="48" font-size="22" fill="#1f2328" font-weight="600">TicketScribe readiness at a glance</text>
+<text x="32" y="72" font-size="14" fill="#59636e" font-weight="400">Fictional system, synthetic data. Drawn from the CSV files in data/.</text>
+<rect x="32" y="94" width="190" height="72" rx="8" fill="#ffebe9"/>
+<text x="46" y="119" font-size="13" fill="#a40e26" font-weight="400">Launch decision</text>
+<text x="46" y="149" font-size="21" fill="#a40e26" font-weight="600">Do not launch</text>
+<rect x="234" y="94" width="190" height="72" rx="8" fill="#eaeef2"/>
+<text x="248" y="119" font-size="13" fill="#59636e" font-weight="400">High risks</text>
+<text x="248" y="149" font-size="21" fill="#1f2328" font-weight="600">6 of 8</text>
+<rect x="436" y="94" width="190" height="72" rx="8" fill="#eaeef2"/>
+<text x="450" y="119" font-size="13" fill="#59636e" font-weight="400">Launch conditions open</text>
+<text x="450" y="149" font-size="21" fill="#1f2328" font-weight="600">10 of 10</text>
+<rect x="638" y="94" width="190" height="72" rx="8" fill="#eaeef2"/>
+<text x="652" y="119" font-size="13" fill="#59636e" font-weight="400">Controls with gaps</text>
+<text x="652" y="149" font-size="21" fill="#1f2328" font-weight="600">27 of 36</text>
+<text x="32" y="208" font-size="18" fill="#1f2328" font-weight="600">One risk, start to finish: R-08 PHI sent to the supplier</text>
+<line x1="32" y1="226" x2="828" y2="226" stroke="#d1d9e0"/>
+<text x="32" y="254" font-size="14" fill="#59636e" font-weight="400">Risk</text>
+<text x="170" y="254" font-size="15" fill="#1f2328" font-weight="400">PHI quoted from an Acme Health ticket is sent to Supplier LLM-A.</text>
+<line x1="32" y1="268" x2="828" y2="268" stroke="#d1d9e0"/>
+<text x="32" y="296" font-size="14" fill="#59636e" font-weight="400">Score out of 25</text>
+<text x="170" y="296" font-size="15" fill="#1f2328" font-weight="400">Today</text>
+<rect x="232" y="285" width="450" height="13" rx="3" fill="#eaeef2"/>
+<rect x="232" y="285" width="270" height="13" rx="3" fill="#cf222e"/>
+<text x="696" y="296" font-size="15" fill="#a40e26" font-weight="600">15 high</text>
+<text x="170" y="322" font-size="15" fill="#1f2328" font-weight="400">Target</text>
+<rect x="232" y="311" width="450" height="13" rx="3" fill="#eaeef2"/>
+<rect x="232" y="311" width="90" height="13" rx="3" fill="#bf8700"/>
+<text x="696" y="322" font-size="15" fill="#6f4400" font-weight="600">5 medium</text>
+<line x1="32" y1="336" x2="828" y2="336" stroke="#d1d9e0"/>
+<text x="32" y="364" font-size="14" fill="#59636e" font-weight="400">Owner</text>
+<text x="170" y="364" font-size="15" fill="#1f2328" font-weight="400">Privacy lead</text>
+<line x1="32" y1="378" x2="828" y2="378" stroke="#d1d9e0"/>
+<text x="32" y="406" font-size="14" fill="#59636e" font-weight="400">From impact</text>
+<text x="170" y="406" font-size="15" fill="#1f2328" font-weight="400">I-02</text>
+<line x1="32" y1="420" x2="828" y2="420" stroke="#d1d9e0"/>
+<text x="32" y="448" font-size="14" fill="#59636e" font-weight="400">Actions</text>
+<text x="170" y="448" font-size="15" fill="#1f2328" font-weight="400">T-02  Exclude all Acme Health tickets</text>
+<text x="520" y="448" font-size="14" fill="#59636e" font-weight="400">Due 15 Jan 2027</text>
+<rect x="650" y="432" width="113" height="23" rx="6" fill="#ffebe9"/><text x="659" y="448" font-size="13" fill="#a40e26" font-weight="400">Before launch</text>
+<text x="170" y="477" font-size="15" fill="#1f2328" font-weight="400">T-03  Agree terms with Supplier LLM-A</text>
+<text x="520" y="477" font-size="14" fill="#59636e" font-weight="400">Due 29 Jan 2027</text>
+<rect x="650" y="461" width="113" height="23" rx="6" fill="#ffebe9"/><text x="659" y="477" font-size="13" fill="#a40e26" font-weight="400">Before launch</text>
+<text x="170" y="506" font-size="15" fill="#1f2328" font-weight="400">T-05  Agree terms with Acme Health</text>
+<text x="520" y="506" font-size="14" fill="#59636e" font-weight="400">Due 26 Feb 2027</text>
+<rect x="650" y="490" width="106" height="23" rx="6" fill="#eaeef2"/><text x="659" y="506" font-size="13" fill="#1f2328" font-weight="400">After launch</text>
+<text x="170" y="535" font-size="15" fill="#1f2328" font-weight="400">T-11  Write the incident steps</text>
+<text x="520" y="535" font-size="14" fill="#59636e" font-weight="400">Due 29 Jan 2027</text>
+<rect x="650" y="519" width="113" height="23" rx="6" fill="#ffebe9"/><text x="659" y="535" font-size="13" fill="#a40e26" font-weight="400">Before launch</text>
+<line x1="32" y1="549" x2="828" y2="549" stroke="#d1d9e0"/>
+<text x="32" y="577" font-size="14" fill="#59636e" font-weight="400">Annex A controls</text>
+<rect x="170" y="561" width="113" height="23" rx="6" fill="#fff1c2"/><text x="179" y="577" font-size="13" fill="#6f4400" font-weight="400">A.7.6 partial</text>
+<rect x="291" y="561" width="113" height="23" rx="6" fill="#eaeef2"/><text x="300" y="577" font-size="13" fill="#1f2328" font-weight="400">A.8.3 planned</text>
+<rect x="412" y="561" width="113" height="23" rx="6" fill="#eaeef2"/><text x="421" y="577" font-size="13" fill="#1f2328" font-weight="400">A.8.4 planned</text>
+<rect x="533" y="561" width="120" height="23" rx="6" fill="#fff1c2"/><text x="542" y="577" font-size="13" fill="#6f4400" font-weight="400">A.10.2 partial</text>
+<rect x="661" y="561" width="120" height="23" rx="6" fill="#fff1c2"/><text x="670" y="577" font-size="13" fill="#6f4400" font-weight="400">A.10.3 partial</text>
+<rect x="170" y="591" width="120" height="23" rx="6" fill="#eaeef2"/><text x="179" y="607" font-size="13" fill="#1f2328" font-weight="400">A.10.4 planned</text>
+<line x1="32" y1="623" x2="828" y2="623" stroke="#d1d9e0"/>
+<text x="32" y="651" font-size="14" fill="#59636e" font-weight="400">NIST AI RMF</text>
+<text x="170" y="651" font-size="15" fill="#1f2328" font-weight="400">GOVERN 1.1, MEASURE 2.10, MANAGE 1.3</text>
+</svg>
