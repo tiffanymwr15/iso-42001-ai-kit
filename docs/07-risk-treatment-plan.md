@@ -11,6 +11,8 @@ This plan covers clause 6.1.3. It says what Fabledesk will do about each risk in
 
 **Where this stands:** 13 actions, none closed. T-09 and T-10 are in progress: the [monitoring procedure](13-monitoring-procedure.md) is drafted and waits for approval. 10 actions must close before launch. The decision is still **do not launch**.
 
+**Change coming:** the [internal audit](11b-internal-audit-report-sample.md) found seven fixes from the monitoring rehearsal that this plan does not carry. Corrective action CA-01 adds them to T-01, T-02, T-06, T-08, and T-10 by 8 January 2027. The wording below has not changed yet.
+
 ## Before launch
 
 | ID | Action | Risks | Owner | Due | Evidence that closes it |
@@ -51,7 +53,7 @@ Signed terms do not lift the exclusion on their own. R-08 is scored again first,
 | Treatment plan | Support Operations Manager | 21 December 2026 | Approved |
 | Risk at today's scores | Support Operations Manager | 21 December 2026 | **Not accepted.** Six risks are high. |
 | Risk at the target scores | Support Operations Manager | 21 December 2026 | Accepted in principle. It takes effect for a risk only when its launch conditions are closed with evidence. |
-| Launch | AI Governance Committee | Not decided | Waits for the readiness decision |
+| Launch | AI Governance Committee | 22 December 2026 | With conditions. Not cleared to launch today. See the [readiness decision](00-readiness-decision.md). |
 
 The approvers are roles at a fictional company. No real person has approved this plan.
 

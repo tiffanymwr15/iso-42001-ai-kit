@@ -6,6 +6,12 @@ One of Fabledesk's customers is **Acme Health**, a fictional telehealth company.
 
 Synthetic data only. This folder is an assessment you can read. It is not a certificate, and it does not claim that Fabledesk or Acme Health conforms to ISO/IEC 42001.
 
+## Readiness decision
+
+**Launch with conditions. Do not launch today.** Ten conditions have to close first, each with an owner, a due date, and the evidence that closes it. Six of the eight risks are high, and nothing stops PHI from reaching the supplier yet.
+
+Read the [one-page decision](docs/00-readiness-decision.md).
+
 ## How it works
 
 Each risk is traced from the impact that raised it to the actions, controls, and NIST outcomes that answer it. This picture follows the highest one.
@@ -44,14 +50,15 @@ This kit does not change the intake API, and it does not implement the privacy r
 
 ## Status
 
-K0 to K3 are written: inventory, EU AI Act note, AI policy excerpt, AIMS scope, impact assessment, risk register, treatment plan, Statement of Applicability, NIST AI RMF crosswalk, and a monitoring procedure rehearsed on a synthetic month.
+K0 to K4 are written: inventory, EU AI Act note, AI policy excerpt, AIMS scope, impact assessment, risk register, treatment plan, Statement of Applicability, NIST AI RMF crosswalk, a monitoring procedure rehearsed on a synthetic month, evidence register, internal audit, management review, and readiness decision.
 
-TicketScribe is **not approved for launch**. Six of its eight risks are high, and ten actions have to close first.
+The audit found three real gaps in this kit's own documents. Their corrective actions are open.
 
-Still to come: the readiness decision, evidence register, internal audit, and management review.
+Still to come: automatic checks on GitHub, and notes on what a real organization would do differently.
 
 ## What is here
 
+- [Readiness decision](docs/00-readiness-decision.md): one page, ten conditions
 - [AI system inventory](docs/01-ai-system-inventory.md), and the same record in [data/inventory.yaml](data/inventory.yaml)
 - [EU AI Act classification note](docs/02-eu-ai-act-classification.md)
 - [AI policy excerpt](docs/03-ai-policy-excerpt.md)
@@ -62,6 +69,9 @@ Still to come: the readiness decision, evidence register, internal audit, and ma
 - [Statement of Applicability](docs/08-statement-of-applicability.md): all 38 Annex A controls, 36 included and 2 excluded
 - [Gap list and NIST AI RMF crosswalk](docs/09-nist-ai-rmf-crosswalk.md)
 - [Monitoring procedure](docs/13-monitoring-procedure.md), with the [findings log](monitoring/findings-review-log.csv) and the [synthetic log](data/synthetic/ticketscribe_log_2027-02.json)
+- [Evidence register](docs/10-evidence-register.md): what proves each control, and what is still owed
+- [Internal audit checklist](docs/11-internal-audit-checklist.md) and [sample report](docs/11b-internal-audit-report-sample.md), with the [corrective-action log](data/corrective_actions.csv)
+- [Management review template](docs/12-management-review-template.md) and [sample minutes](docs/12b-management-review-minutes-sample.md)
 - [Annex A control catalog](data/annex_a_controls.yaml): all 38 control IDs and short titles
 
 The control titles were checked against a licensed copy of ISO/IEC 42001:2023. The standard's control text is not in this repo. Later documents will paraphrase what each control is asking for.
