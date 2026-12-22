@@ -3,13 +3,13 @@
 **Document:** RTP-001  
 **Organization:** Fabledesk (fictional)  
 **System:** [AI-001 TicketScribe](01-ai-system-inventory.md)  
-**Date:** 21 December 2026  
+**Date:** 21 December 2026, updated 22 December 2026  
 **Owner:** AI Governance Committee secretary  
 **Next review:** 29 January 2027, when the last launch condition is due
 
 This plan covers clause 6.1.3. It says what Fabledesk will do about each risk in the [risk register](06-risk-register.md), who does it, and by when. The controls behind the actions are justified in the [Statement of Applicability](08-statement-of-applicability.md). The data is in [`data/treatment_actions.csv`](../data/treatment_actions.csv).
 
-**Where this stands:** 13 actions, all open. 10 must close before launch. The decision is still **do not launch**.
+**Where this stands:** 13 actions, none closed. T-09 and T-10 are in progress: the [monitoring procedure](13-monitoring-procedure.md) is drafted and waits for approval. 10 actions must close before launch. The decision is still **do not launch**.
 
 ## Before launch
 

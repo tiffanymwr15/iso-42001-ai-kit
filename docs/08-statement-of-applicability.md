@@ -3,7 +3,7 @@
 **Document:** SOA-001  
 **Organization:** Fabledesk (fictional)  
 **System:** [AI-001 TicketScribe](01-ai-system-inventory.md)  
-**Date:** 21 December 2026  
+**Date:** 21 December 2026, updated 22 December 2026  
 **Owner:** AI Governance Committee secretary  
 **Approved by:** Support Operations Manager, with the [treatment plan](07-risk-treatment-plan.md)  
 **Next review:** Before any launch decision, and on 15 March 2027 at the latest
@@ -17,8 +17,8 @@ The data is in [`data/soa.csv`](../data/soa.csv). Gaps are explained in the [gap
 | Status | Controls | Meaning |
 | --- | --- | --- |
 | Implemented | 9 | The document or practice exists, and the evidence is in this repo. |
-| Partial | 11 | Something exists, and something needed is missing. |
-| Planned | 16 | Needed, and not started beyond the plan. |
+| Partial | 14 | Something exists, and something needed is missing. |
+| Planned | 13 | Needed, and not started beyond the plan. |
 | Not applicable | 2 | Excluded, with a reason. |
 
 27 of the 36 applicable controls have a gap. That is the expected picture for a system in pre-launch review, and it is why the decision is still do not launch.
@@ -82,9 +82,9 @@ Evidence numbers are the document numbers in this folder.
 | A.6.2.3 | Documentation of AI system design and development | Yes | The integration layer is Fabledesk's own design. It is not documented yet. | Planned | Platform Engineering Lead | None yet | G-01 |
 | A.6.2.4 | AI system verification and validation | Yes | The filter, the refusals, and the suggestions need a test before launch. None has been run. | Planned | Platform Engineering Lead | None yet | G-04 |
 | A.6.2.5 | AI system deployment | Yes | Launch depends on conditions, and the treatment plan lists them. The release steps are not written. | Partial | Support Operations Manager | [07](07-risk-treatment-plan.md) | G-04 |
-| A.6.2.6 | AI system operation and monitoring | Yes | Risk continues after launch. The monthly review is planned and has no procedure yet. | Planned | AI Governance Committee secretary | None yet | G-05 |
+| A.6.2.6 | AI system operation and monitoring | Yes | Risk continues after launch. The procedure is drafted and rehearsed on a synthetic month. It is not approved, and nothing is live. | Partial | AI Governance Committee secretary | [13](13-monitoring-procedure.md) | G-05 |
 | A.6.2.7 | AI system technical documentation | Yes | Engineers, the reviewer, and an auditor each need technical detail. It is not written yet. | Planned | Platform Engineering Lead | None yet | G-10 |
-| A.6.2.8 | AI system recording of event logs | Yes | Monitoring needs a log, and the log holds sensitive text. Its fields, retention, and access are not set. | Planned | Privacy lead | None yet | G-06 |
+| A.6.2.8 | AI system recording of event logs | Yes | Monitoring needs a log, and the log holds sensitive text. Its fields, retention, and access are written. The log is not built. | Partial | Privacy lead | [13](13-monitoring-procedure.md) | G-06 |
 
 ### A.7 Data for AI systems
 
@@ -93,7 +93,7 @@ Evidence numbers are the document numbers in this folder.
 | A.7.2 | Data for development and enhancement of AI system | No | Excluded. Fabledesk does not train, fine-tune, or enhance a model, as the scope statement and the inventory record. Starting that work reopens this row. | Not applicable | Platform Engineering Lead | [04](04-aims-scope.md) | None |
 | A.7.3 | Acquisition of data | No | Excluded. Fabledesk acquires no dataset for TicketScribe. The only input is ticket text it already holds, which A.7.4 to A.7.6 cover. Buying or collecting data reopens this row. | Not applicable | Platform Engineering Lead | [04](04-aims-scope.md) | None |
 | A.7.4 | Quality of data for AI systems | Yes | A thin or garbled ticket leads to a poor suggestion. No input quality check exists. | Planned | Platform Engineering Lead | None yet | G-04 |
-| A.7.5 | Data provenance | Yes | A prompt must trace back to its ticket, or a privacy request cannot reach it. The log does not do that yet. | Planned | Privacy lead | None yet | G-06 |
+| A.7.5 | Data provenance | Yes | A prompt must trace back to its ticket, or a privacy request cannot reach it. The log design includes the ticket ID. The log is not built. | Partial | Privacy lead | [13](13-monitoring-procedure.md) | G-06 |
 | A.7.6 | Data preparation | Yes | Removing personal data before send is data preparation. The rules are written, but no filter applies them. | Partial | Platform Engineering Lead | [03](03-ai-policy-excerpt.md) | G-01 |
 
 ### A.8 Information for interested parties of AI systems
@@ -110,7 +110,7 @@ Evidence numbers are the document numbers in this folder.
 | Control | Title | Applies | Why | Status | Owner | Evidence | Gap |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A.9.2 | Processes for responsible use of AI systems | Yes | Use of the tool is where harm happens. The policy sets the rules. Engineers have no checklist or training. | Partial | Support Operations Manager | [03](03-ai-policy-excerpt.md) | G-07 |
-| A.9.3 | Objectives for responsible use of AI system | Yes | The policy principles act as objectives for use. None can be measured until monitoring thresholds exist. | Partial | AI Governance Committee secretary | [03](03-ai-policy-excerpt.md) | G-05 |
+| A.9.3 | Objectives for responsible use of AI system | Yes | The policy principles act as objectives for use. The draft monitoring limits make some of them measurable. The committee has not approved those limits. | Partial | AI Governance Committee secretary | [13](13-monitoring-procedure.md) | G-05 |
 | A.9.4 | Intended use of the AI system | Yes | Drift from intended use would change the risk and the EU AI Act result. Intended and refused uses are recorded. | Implemented | Support Operations Manager | [01](01-ai-system-inventory.md) | None |
 
 ### A.10 Third-party and customer relationships

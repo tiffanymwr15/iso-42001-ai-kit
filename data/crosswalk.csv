@@ -3,8 +3,8 @@ G-01,Gap,Nothing in the product enforces the data rules or refused uses,A.6.2.2;
 G-02,Gap,No written terms with Supplier LLM-A,A.10.2;A.10.3,T-03,GOVERN 6.1;MANAGE 3.1,Fabledesk depends on a supplier whose retention and training terms are not agreed.
 G-03,Gap,"Customers have not been told, and Acme Health has not agreed",A.8.5;A.10.4,T-04;T-05,GOVERN 1.1;MAP 5.2,Customer contracts and PHI obligations come before the send.
 G-04,Gap,TicketScribe has not been tested,A.6.2.4;A.6.2.5;A.7.4,T-08,MEASURE 2.3;MEASURE 2.5;MANAGE 1.1,A launch decision needs test results to stand on.
-G-05,Gap,No monitoring procedure,A.6.2.6;A.9.3,T-10,GOVERN 1.5;MEASURE 2.4;MANAGE 4.1,"The monthly review is planned, with no thresholds or named reviewer yet."
-G-06,Gap,No log design,A.6.2.8;A.7.5,T-09,MEASURE 2.8;MEASURE 2.10,"The log is needed for accountability, and it is a privacy risk in itself."
+G-05,Gap,The monitoring procedure is not approved,A.6.2.6;A.9.3,T-10,GOVERN 1.5;MEASURE 2.4;MANAGE 4.1,"It is drafted and rehearsed, with limits and a named reviewer. The committee has not approved it."
+G-06,Gap,The log is designed but not built,A.6.2.8;A.7.5,T-09,MEASURE 2.8;MEASURE 2.10,"The log is needed for accountability, and it is a privacy risk in itself."
 G-07,Gap,Engineers have no guidance or training,A.4.6;A.8.2;A.9.2,T-07,GOVERN 2.2;GOVERN 3.2;MAP 3.4,"Human review is the main safeguard, so the reviewers have to be prepared."
 G-08,Gap,No incident steps and no route for customers to report harm,A.8.3;A.8.4,T-11,GOVERN 4.3;MEASURE 3.3;MANAGE 4.3,A sent credential or PHI needs a rehearsed response.
 G-09,Gap,"Roles are named, but not set out in one place",A.3.2;A.3.3,T-13,GOVERN 2.1;MEASURE 3.3,"Owners exist in the inventory. There is no responsibility chart, and the concern log is not open."
