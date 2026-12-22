@@ -8,9 +8,9 @@ Everything here is synthetic. It is an assessment, not a certificate, and it doe
 
 ## Watch the one-minute demo
 
-[![Preview of the demo video. The dashboard shows the launch decision, do not launch, with a play button on top.](docs/images/demo-preview.png)](docs/demo/ticketscribe-demo.mp4)
+![Demo with captions. It shows the launch decision, follows two risks through the dashboard, opens the monthly report, and runs the link checker.](docs/images/demo.gif)
 
-It has captions and no sound. The pages and results are real. The mouse pointer, dropdown list, and terminal window are drawn for readability.
+It has captions and no sound. The pages and results are real. The mouse pointer, dropdown list, and terminal window are drawn for readability. To share it, download the sharper [MP4 version](docs/demo/ticketscribe-demo.mp4).
 
 ## Readiness decision
 
