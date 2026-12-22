@@ -1,0 +1,20 @@
+item_id,item_type,title,annex_a_controls,actions,nist_ai_rmf,rationale
+G-01,Gap,Nothing in the product enforces the data rules or refused uses,A.6.2.2;A.6.2.3;A.7.6,T-01;T-02;T-06,MAP 1.6;MEASURE 2.10;MANAGE 1.3,The policy forbids the send. No built control stops it.
+G-02,Gap,No written terms with Supplier LLM-A,A.10.2;A.10.3,T-03,GOVERN 6.1;MANAGE 3.1,Fabledesk depends on a supplier whose retention and training terms are not agreed.
+G-03,Gap,"Customers have not been told, and Acme Health has not agreed",A.8.5;A.10.4,T-04;T-05,GOVERN 1.1;MAP 5.2,Customer contracts and PHI obligations come before the send.
+G-04,Gap,TicketScribe has not been tested,A.6.2.4;A.6.2.5;A.7.4,T-08,MEASURE 2.3;MEASURE 2.5;MANAGE 1.1,A launch decision needs test results to stand on.
+G-05,Gap,No monitoring procedure,A.6.2.6;A.9.3,T-10,GOVERN 1.5;MEASURE 2.4;MANAGE 4.1,"The monthly review is planned, with no thresholds or named reviewer yet."
+G-06,Gap,No log design,A.6.2.8;A.7.5,T-09,MEASURE 2.8;MEASURE 2.10,"The log is needed for accountability, and it is a privacy risk in itself."
+G-07,Gap,Engineers have no guidance or training,A.4.6;A.8.2;A.9.2,T-07,GOVERN 2.2;GOVERN 3.2;MAP 3.4,"Human review is the main safeguard, so the reviewers have to be prepared."
+G-08,Gap,No incident steps and no route for customers to report harm,A.8.3;A.8.4,T-11,GOVERN 4.3;MEASURE 3.3;MANAGE 4.3,A sent credential or PHI needs a rehearsed response.
+G-09,Gap,"Roles are named, but not set out in one place",A.3.2;A.3.3,T-13,GOVERN 2.1;MEASURE 3.3,"Owners exist in the inventory. There is no responsibility chart, and the concern log is not open."
+G-10,Gap,Resources and technical detail are not recorded,A.4.2;A.4.4;A.4.5;A.6.2.7,T-12,MAP 2.1;MAP 4.1;MAP 4.2,"Model version, API region, tooling, and hosting are unknown to a reader."
+G-11,Gap,Integration work has no objectives or change process,A.6.1.2;A.6.1.3,T-13,GOVERN 1.2;MAP 1.6,"The prompt template and filter are small, but they are still development."
+R-01,Risk,Personal data sent to the supplier,A.6.2.2;A.6.2.3;A.6.2.4;A.6.2.5;A.6.2.6;A.7.4;A.7.6;A.8.5;A.9.3;A.10.2;A.10.3;A.10.4,T-01;T-03;T-04;T-08;T-10,MEASURE 2.10;MANAGE 1.3,"Privacy risk is examined, and a high risk gets a planned response."
+R-02,Risk,Credentials exposed,A.6.2.2;A.6.2.3;A.6.2.4;A.6.2.5;A.6.2.6;A.7.4;A.7.6;A.8.3;A.8.4;A.9.3,T-01;T-08;T-10;T-11,MEASURE 2.7;MANAGE 4.3,A security risk with an incident path.
+R-03,Risk,Wrong fix applied,A.3.2;A.3.3;A.4.6;A.6.1.2;A.6.1.3;A.6.2.2;A.6.2.3;A.6.2.4;A.6.2.5;A.7.4;A.8.2;A.9.2,T-06;T-07;T-08;T-13,MAP 2.2;MEASURE 2.5,"The limits of the model are documented, and its validity is tested."
+R-04,Risk,Engineers stop checking,A.3.2;A.3.3;A.4.6;A.6.1.2;A.6.1.3;A.6.2.6;A.8.2;A.9.2;A.9.3,T-07;T-10;T-13,GOVERN 3.2;MAP 3.5,"Human oversight is defined, with roles that match."
+R-05,Risk,Supplier changes the model,A.4.2;A.4.4;A.4.5;A.6.2.4;A.6.2.5;A.6.2.7;A.7.4;A.10.2;A.10.3,T-03;T-08;T-12,GOVERN 6.2;MANAGE 3.2,"A third-party model is monitored, with a plan for when it fails."
+R-06,Risk,Prompt injection,A.4.6;A.6.2.2;A.6.2.3;A.6.2.4;A.6.2.5;A.7.4;A.8.2;A.9.2,T-06;T-07;T-08,MEASURE 2.7,Security and resilience are evaluated.
+R-07,Risk,Prompt log overexposed,A.6.2.6;A.6.2.8;A.7.5;A.9.3,T-09;T-10,GOVERN 1.5;MEASURE 2.10,"Review roles are defined, and the privacy risk of the log is examined."
+R-08,Risk,PHI sent to the supplier,A.7.6;A.8.3;A.8.4;A.10.2;A.10.3;A.10.4,T-02;T-03;T-05;T-11,GOVERN 1.1;MEASURE 2.10;MANAGE 1.3,"Legal duties on PHI, privacy risk, and a response to a high risk."

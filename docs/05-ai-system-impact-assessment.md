@@ -9,7 +9,7 @@
 **Accepted for the business by:** Support Operations Manager  
 **Next review:** Before any launch decision, and on 15 March 2027 at the latest
 
-This assessment is the record required by clause 6.1.4 and by Annex A.5.2, A.5.3, A.5.4, and A.5.5. A.5.2 is the process. A.5.3 is this document, kept for the period below. A.5.4 and A.5.5 are the people and society sections. It looks at people and at society. It is an input to the risk assessment, which is not written yet. Risk IDs below are reserved for that register. This file does not quote the standard, and it is not a legal opinion.
+This assessment is the record required by clause 6.1.4 and by Annex A.5.2, A.5.3, A.5.4, and A.5.5. A.5.2 is the process. A.5.3 is this document, kept for the period below. A.5.4 and A.5.5 are the people and society sections. It looks at people and at society. It is an input to the risk assessment. Risk IDs below point to the [risk register](06-risk-register.md), written on 21 December 2026. This file does not quote the standard, and it is not a legal opinion.
 
 Fabledesk will keep this record while TicketScribe is in scope, and for 24 months after it leaves scope. That period matches the ticket-store retention in the privacy inventory. It is a company rule, not a statute.
 

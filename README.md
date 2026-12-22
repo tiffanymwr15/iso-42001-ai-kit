@@ -20,9 +20,11 @@ This kit does not change the intake API, and it does not implement the privacy r
 
 ## Status
 
-K0 and K1 are written: inventory, EU AI Act note, AI policy excerpt, AIMS scope, and impact assessment.
+K0, K1, and K2 are written: inventory, EU AI Act note, AI policy excerpt, AIMS scope, impact assessment, risk register, treatment plan, Statement of Applicability, and NIST AI RMF crosswalk.
 
-Still to come: the readiness decision, risk register, Statement of Applicability, NIST AI RMF crosswalk, monitoring procedure, evidence register, internal audit, and management review.
+TicketScribe is **not approved for launch**. Six of its eight risks are high, and ten actions have to close first.
+
+Still to come: the readiness decision, monitoring procedure, evidence register, internal audit, and management review.
 
 ## What is here
 
@@ -31,6 +33,10 @@ Still to come: the readiness decision, risk register, Statement of Applicability
 - [AI policy excerpt](docs/03-ai-policy-excerpt.md)
 - [AIMS scope](docs/04-aims-scope.md)
 - [AI system impact assessment](docs/05-ai-system-impact-assessment.md)
+- [Risk register](docs/06-risk-register.md): eight risks, scored on the impact assessment's scale
+- [Risk treatment plan](docs/07-risk-treatment-plan.md): 13 actions with owners and dates
+- [Statement of Applicability](docs/08-statement-of-applicability.md): all 38 Annex A controls, 36 included and 2 excluded
+- [Gap list and NIST AI RMF crosswalk](docs/09-nist-ai-rmf-crosswalk.md)
 - [Annex A control catalog](data/annex_a_controls.yaml): all 38 control IDs and short titles
 
 The control titles were checked against a licensed copy of ISO/IEC 42001:2023. The standard's control text is not in this repo. Later documents will paraphrase what each control is asking for.
@@ -43,4 +49,4 @@ py -3.13 -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
-The tests check that the inventory names Fabledesk, Acme Health, and TicketScribe, and that the Annex A catalog has each of the 38 control IDs once.
+The tests check that the inventory names Fabledesk, Acme Health, and TicketScribe, and that the Annex A catalog has each of the 38 control IDs once. They also check that every control in the Statement of Applicability has a decision and a reason, that every risk and gap has an action and a NIST mapping, and that the documents match the CSV files in `data/`.
