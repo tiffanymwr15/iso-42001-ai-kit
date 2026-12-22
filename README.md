@@ -6,6 +6,12 @@ The system is **TicketScribe**, an internal assistant at **Fabledesk**, a fictio
 
 Everything here is synthetic. It is an assessment, not a certificate, and it does not claim that anyone conforms to ISO/IEC 42001.
 
+## Watch the one-minute demo
+
+![Demo with captions. It shows the launch decision, follows two risks through the dashboard, opens the monthly report, and runs the link checker.](docs/images/demo.gif)
+
+It has captions and no sound. The pages and results are real. The mouse pointer, dropdown list, and terminal window are drawn for readability. To share it, download the sharper [MP4 version](docs/demo/ticketscribe-demo.mp4).
+
 ## Readiness decision
 
 **Launch with conditions. Do not launch today.** Six of the eight risks are high, and nothing in the product stops patient details from reaching the model supplier yet. All ten conditions have to close first.
